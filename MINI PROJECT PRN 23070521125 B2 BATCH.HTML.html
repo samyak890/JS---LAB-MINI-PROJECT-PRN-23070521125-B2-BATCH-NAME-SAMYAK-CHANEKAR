@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Practical 1–11 (Single Page)</title>
+
+<!-- ====================== GLOBAL CSS ====================== -->
+<style>
+    body{font-family:Arial;background:#f3f5f7;margin:0;padding:0;}
+    header{background:#fff;padding:15px;box-shadow:0 2px 4px #0002;position:sticky;top:0;}
+    h1{margin:0;font-size:22px;}
+    section{background:#fff;margin:20px;padding:20px;border-radius:10px;box-shadow:0 2px 4px #0001;}
+    button{padding:8px 15px;border:none;background:#0077ff;color:#fff;border-radius:5px;margin-top:8px;cursor:pointer;}
+    input,textarea{padding:8px;width:100%;margin-top:8px;border:1px solid #ccc;border-radius:5px;}
+    pre{background:#111;color:#7fffd4;padding:10px;border-radius:5px;overflow-x:auto;}
+    nav a{margin-right:15px;color:#0077ff;text-decoration:none;font-weight:bold;}
+</style>
+</head>
+
+<body>
+<header>
+<h1>JavaScript Lab Practicals 1–11 (Single Page Website)</h1>
+<nav>
+    <a href="#p1">P1</a>
+    <a href="#p2">P2</a>
+    <a href="#p3">P3</a>
+    <a href="#p4">P4</a>
+    <a href="#p5">P5</a>
+    <a href="#p6">P6</a>
+    <a href="#p7">P7</a>
+    <a href="#p8">P8</a>
+    <a href="#p9">P9</a>
+    <a href="#p10">P10</a>
+    <a href="#p11">P11</a>
+</nav>
+</header>
+
+<!-- ====================== PRACTICAL 1 ====================== -->
+<section id="p1">
+<h2>Practical 1 — Console Methods</h2>
+<button onclick="p1_run()">Run Console Demo</button>
+<pre>// Output in console</pre>
+</section>
+
+<!-- ====================== PRACTICAL 2 ====================== -->
+<section id="p2">
+<h2>Practical 2 — let/const, Template Literals, Destructuring</h2>
+<textarea id="p2txt" rows="4">[
+ {"name":"Pen","price":10,"qty":2},
+ {"name":"Book","price":60,"qty":1}
+]</textarea>
+<button onclick="p2_calc()">Calculate Bill</button>
+<pre id="p2out"></pre>
+</section>
+
+<!-- ====================== PRACTICAL 3 ====================== -->
+<section id="p3">
+<h2>Practical 3 — Conditionals & Switch</h2>
+<input id="marks" type="number" placeholder="Enter Marks (0–100)">
+<button onclick="p3_grade()">Get Grade</button>
+<p id="p3out"></p>
+</section>
+
+<!-- ====================== PRACTICAL 4 ====================== -->
+<section id="p4">
+<h2>Practical 4 — Functions, Scope, Try-Catch, Closure</h2>
+<input id="rev" placeholder="Enter text">
+<button onclick="p4_reverse()">Reverse & Palindrome</button>
+<p id="p4out"></p>
+
+<h3>Closure Demo:</h3>
+<button onclick="p4_closure()">Run Closure</button>
+<pre id="p4close"></pre>
+</section>
+
+<!-- ====================== PRACTICAL 5 ====================== -->
+<section id="p5">
+<h2>Practical 5 — Arrays, Objects, map/filter/reduce</h2>
+<textarea id="cart" rows="6">[
+ {"name":"Shoes","price":1200,"qty":1},
+ {"name":"Socks","price":100,"qty":3}
+]</textarea>
+<button onclick="p5_total()">Calculate Cart Total</button>
+<pre id="p5out"></pre>
+</section>
+
+<!-- ====================== PRACTICAL 6 ====================== -->
+<section id="p6">
+<h2>Practical 6 — Strings & Regular Expressions</h2>
+<input id="email" placeholder="Enter Email">
+<button onclick="p6_email()">Validate</button>
+<p id="p6mail"></p>
+
+<textarea id="para" rows="4">This is a sample paragraph.</textarea>
+<button onclick="p6_analyze()">Analyze</button>
+<pre id="p6out"></pre>
+</section>
+
+<!-- ====================== PRACTICAL 7 ====================== -->
+<section id="p7">
+<h2>Practical 7 — DOM Manipulation</h2>
+<input id="todoInput" placeholder="Add a task">
+<button onclick="addTodo()">Add</button>
+<ul id="todoList"></ul>
+</section>
+
+<!-- ====================== PRACTICAL 8 ====================== -->
+<section id="p8">
+<h2>Practical 8 — Form Validation</h2>
+<form onsubmit="p8_submit(event)">
+    <input id="n" placeholder="Name">
+    <input id="e" placeholder="Email">
+    <input id="a" type="number" placeholder="Age (12-70)">
+    <button>Submit</button>
+</form>
+<p id="p8out"></p>
+</section>
+
+<!-- ====================== PRACTICAL 9 ====================== -->
+<section id="p9">
+<h2>Practical 9 — Web Storage (Theme Toggle)</h2>
+<button onclick="toggleTheme()">Toggle Theme</button>
+<p id="themestatus"></p>
+</section>
+
+<!-- ====================== PRACTICAL 10 ====================== -->
+<section id="p10">
+<h2>Practical 10 — JSON + Mock API</h2>
+<button onclick="loadStudents()">Load Students</button>
+<table border="1" cellpadding="6" id="stud">
+    <thead>
+        <tr><th>ID</th><th>Name</th><th>Course</th></tr>
+    </thead>
+    <tbody></tbody>
+</table>
+</section>
+
+<!-- ====================== PRACTICAL 11 ====================== -->
+<section id="p11">
+<h2>Practical 11 — Timer</h2>
+<input id="sec" type="number" placeholder="Seconds" value="5">
+<button onclick="startTimer()">Start</button>
+<button onclick="stopTimer()">Stop</button>
+<p id="timer"></p>
+</section>
+
+
+<!-- ====================== FULL JAVASCRIPT ====================== -->
+<script>
+
+/* ---------- P1 ---------- */
+function p1_run(){
+    console.log("P1: Console log");
+    console.warn("P1: Warning");
+    console.error("P1: Error");
+    console.table([{a:1,b:2},{a:3,b:4}]);
+    console.trace("Trace Example");
+    alert("Check Console");
+}
+
+/* ---------- P2 ---------- */
+function p2_calc(){
+  try{
+    const items = JSON.parse(document.getElementById("p2txt").value);
+    let subtotal = 0;
+    items.forEach(({name,price,qty})=>{
+      subtotal += price*qty;
+    });
+    const total = subtotal*1.12;
+    document.getElementById("p2out").textContent =
+      `Subtotal: ${subtotal}\nTotal (12% Tax): ${total}`;
+  }catch(e){ alert("Invalid JSON") }
+}
+
+/* ---------- P3 ---------- */
+function p3_grade(){
+  const m = +document.getElementById("marks").value;
+  let g="Fail";
+  if(m>=90) g="A+";
+  else if(m>=80) g="A";
+  else if(m>=70) g="B+";
+  else if(m>=60) g="B";
+  document.getElementById("p3out").textContent = "Grade: "+g;
+}
+
+/* ---------- P4 ---------- */
+function p4_reverse(){
+ let s=document.getElementById("rev").value;
+ let rev=[...s].reverse().join("");
+ document.getElementById("p4out").textContent=
+   `Reversed: ${rev} | Palindrome: ${s===rev}`;
+}
+
+// closure
+function p4_closure(){
+ let counter=(function(){
+   let x=0;
+   return ()=>++x;
+ })();
+ document.getElementById("p4close").textContent =
+   counter()+"\n"+counter()+"\n"+counter();
+}
+
+/* ---------- P5 ---------- */
+function p5_total(){
+ let arr=JSON.parse(document.getElementById("cart").value);
+ let total=arr.reduce((s,p)=>s+p.price*p.qty,0);
+ document.getElementById("p5out").textContent="Total: "+total;
+}
+
+/* ---------- P6 ---------- */
+function p6_email(){
+ let mail=document.getElementById("email").value;
+ let ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail);
+ document.getElementById("p6mail").textContent = ok?"Valid":"Invalid";
+}
+
+function p6_analyze(){
+ let p=document.getElementById("para").value;
+ let vow=(p.match(/[aeiou]/gi)||[]).length;
+ let rev=[...p].reverse().join("");
+ document.getElementById("p6out").textContent =
+   `Vowels: ${vow}\nReverse: ${rev}`;
+}
+
+/* ---------- P7 ---------- */
+function addTodo(){
+ let val=document.getElementById("todoInput").value.trim();
+ if(!val) return;
+ let li=document.createElement("li");
+ li.textContent=val+" ";
+ let btn=document.createElement("button");
+ btn.textContent="Delete";
+ btn.onclick=()=>li.remove();
+ li.appendChild(btn);
+ document.getElementById("todoList").appendChild(li);
+}
+
+/* ---------- P8 ---------- */
+function p8_submit(e){
+ e.preventDefault();
+ const n=document.getElementById("n").value.trim();
+ const mail=document.getElementById("e").value.trim();
+ const age=+document.getElementById("a").value;
+
+ if(!n) return alert("Name required");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return alert("Invalid Email");
+ if(age<12||age>70) return alert("Invalid Age");
+
+ document.getElementById("p8out").textContent =
+   "Submitted: "+n+" | "+mail+" | "+age;
+}
+
+/* ---------- P9 ---------- */
+function toggleTheme(){
+ let t=localStorage.getItem("theme")=="dark"?"light":"dark";
+ document.body.style.background = (t=="dark")?"#222":"#f3f5f7";
+ document.body.style.color = (t=="dark")?"#fff":"#000";
+ localStorage.setItem("theme",t);
+ document.getElementById("themestatus").textContent="Theme: "+t;
+}
+window.onload = ()=> toggleTheme();
+
+/* ---------- P10 ---------- */
+function loadStudents(){
+ const data=[
+   {id:1,name:"Alice",course:"CS"},
+   {id:2,name:"Bob",course:"IT"},
+   {id:3,name:"Carol",course:"CS"}
+ ];
+ let tbody=document.querySelector("#stud tbody");
+ tbody.innerHTML="";
+ setTimeout(()=>{
+  data.forEach(s=>{
+    tbody.innerHTML+=`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.course}</td></tr>`;
+  });
+ },500);
+}
+
+/* ---------- P11 ---------- */
+let interval;
+function startTimer(){
+ let s=+document.getElementById("sec").value;
+ clearInterval(interval);
+ interval=setInterval(()=>{
+   document.getElementById("timer").textContent="Remaining: "+s;
+   s--;
+   if(s<0){clearInterval(interval);document.getElementById("timer").textContent="Done!";}
+ },1000);
+}
+function stopTimer(){
+ clearInterval(interval);
+ document.getElementById("timer").textContent="Stopped";
+}
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
